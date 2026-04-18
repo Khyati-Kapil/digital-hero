@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Moon, Sun } from "lucide-react";
+import { ArrowUpRight, Moon } from "lucide-react";
 import { useEffect, useState } from "react";
 import CharitySection from "@/components/home/CharitySection";
 import Hero from "@/components/home/Hero";
@@ -48,7 +48,7 @@ export default function HomeShell({
       <header className="dh-nav sticky top-0 z-40">
         <div className="dh-shell flex items-center justify-between py-4">
           <p className="text-base font-semibold tracking-[0.22em]">DIGITAL HERO</p>
-          <div className="hidden items-center gap-2 sm:flex">
+          <div className="hidden items-center gap-2 lg:flex">
             <a href="#how-it-works" className="dh-nav-link">
               How it works
             </a>
@@ -56,19 +56,35 @@ export default function HomeShell({
               Charities
             </Link>
             <Link href="/draw-mechanics" className="dh-nav-link">
-              Draws
+              Draw Engine
             </Link>
-            <button type="button" onClick={toggleTheme} className="dh-nav-link">
-              {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-              {theme === "dark" ? "Light mode" : "Dark mode"}
+            <Link href="/subscriber" className="dh-nav-link">
+              User Dashboard
+            </Link>
+            <Link href="/admin" className="dh-nav-link">
+              Admin Dashboard
+            </Link>
+            <button type="button" onClick={toggleTheme} className="dh-nav-link" aria-label="Toggle theme">
+              <Moon size={16} />
             </button>
             <Link href="/subscribe" className="dh-primary">
-              Join now
+              Subscribe
             </Link>
           </div>
-          <button type="button" onClick={toggleTheme} className="dh-nav-link sm:hidden">
-            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-          </button>
+          <div className="flex items-center gap-2 lg:hidden">
+            <Link href="/subscriber" className="dh-nav-link">
+              User
+            </Link>
+            <Link href="/admin" className="dh-nav-link">
+              Admin
+            </Link>
+            <Link href="/draw-mechanics" className="dh-nav-link">
+              Draw
+            </Link>
+            <button type="button" onClick={toggleTheme} className="dh-nav-link" aria-label="Toggle theme">
+              <Moon size={16} />
+            </button>
+          </div>
         </div>
       </header>
 

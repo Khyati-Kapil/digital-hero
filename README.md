@@ -1,37 +1,55 @@
-# Digital Hero Platform
+# Digital Hero
 
-Subscription-based golf performance + charity giving + monthly reward draw platform.
+Digital Hero is an impact-first platform that combines:
+- Subscription access
+- Golf score tracking (Stableford)
+- Monthly draw rewards
+- Charity contributions
 
-## Product Scope Implemented
+This project is built as a PRD-aligned assignment implementation for Digital Heroes.
 
-- Public marketing homepage with strong emotional positioning.
-- Subscriber dashboard:
-  - Subscription status and renewal info.
-  - Stableford score entry/edit/delete with validation.
-  - Rolling latest-5 score storage behavior.
-  - Charity selection and adjustable contribution percentage (min 10%).
-  - Draw participation summary and winnings overview.
-- Admin dashboard:
-  - Users summary and subscription state.
-  - Draw logic switch (random vs algorithmic) and simulation.
-  - Draw publish control (UI state for now).
-  - Charity management listing.
-  - Winner verification + payout status panel.
-- Shared business logic for:
-  - Score constraints (`1-45`, one per date, latest 5 retention).
-  - Prize pool split with rollover handling.
-  - Weighted draw hint for algorithmic mode previews.
+## Current Implementation
 
-## Step-by-Step Build Flow
+### Public Experience
+- Premium, motion-enhanced homepage with clear CTA and theme toggle
+- Charity-first messaging and conversion-focused flow
+- Sticky subscribe CTA
+- Charity directory with search and category filtering
+- Draw mechanics page with random/algorithmic simulation preview
 
-1. Build shared domain models (`src/lib/types.ts`) for all platform entities.
-2. Implement constants and financial split rules (`src/lib/constants.ts`).
-3. Implement score + draw business logic (`src/lib/logic.ts`).
-4. Seed representative dataset for dashboards (`src/lib/mock-data.ts`).
-5. Create brand-forward landing page (`src/app/page.tsx`).
-6. Build subscriber experience (`src/app/subscriber/page.tsx`).
-7. Build admin operations console (`src/app/admin/page.tsx`).
-8. Apply a custom visual system and typography (`src/app/globals.css`, `src/app/layout.tsx`).
+### Subscriber Experience
+- Signup/Login screens (Supabase-ready)
+- Subscription status and renewal display
+- Score entry/edit/delete with business rules:
+  - Valid score range: `1-45`
+  - One score per date
+  - Rolling latest 5 scores only
+- Charity selection and contribution percentage
+- Independent donation flow
+- Participation summary and winnings overview
+- Winner proof submission flow
+- Restricted access message for non-active subscribers
+
+### Admin Experience
+- User management and subscription state controls
+- Draw engine controls:
+  - Random vs algorithmic mode
+  - Simulation before publish
+  - Publish draw results
+- Charity management (add/delete)
+- Winner verification and payout state updates
+- Basic analytics/reporting cards
+
+## Routes
+
+- `/` - Homepage
+- `/subscribe` - Subscription flow
+- `/charities` - Charity directory
+- `/draw-mechanics` - Draw logic explanation + simulation
+- `/auth/signup` - Signup
+- `/auth/login` - Login
+- `/subscriber` - Subscriber dashboard
+- `/admin` - Admin dashboard
 
 ## Tech Stack
 
@@ -39,8 +57,9 @@ Subscription-based golf performance + charity giving + monthly reward draw platf
 - React 19
 - TypeScript
 - Tailwind CSS v4
+- Framer Motion
 
-## Local Run
+## Local Development
 
 ```bash
 npm install
@@ -49,17 +68,36 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-## Validation Checklist Mapping
+## Environment Variables
 
-- Signup/login and payment provider integration are currently scaffold-ready, not fully wired to Stripe/Supabase yet.
-- Core PRD logic for rolling scores, draw simulation split, and winner state flow is implemented in app logic and UI.
-- Admin and subscriber modules are separated and usable.
-- Mobile-first responsive layout is included.
+Copy `.env.example` to `.env.local` and fill values.
 
-## Next Delivery Milestones
+Minimum required for auth actions:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 
-1. Integrate Supabase auth + row-level security.
-2. Integrate Stripe subscriptions and webhook lifecycle updates.
-3. Persist scores/draws/winners/charities to DB schema.
-4. Add email notifications and scheduled monthly draw jobs.
-5. Deploy on fresh Vercel + Supabase projects as required.
+Optional for production integrations:
+- Stripe keys
+- Resend key
+- UploadThing keys
+- NextAuth secret/url
+
+## Build & Quality Checks
+
+```bash
+npm run lint
+npm run build
+```
+
+## Deployment Notes (Vercel)
+
+- This repo uses `npm` + `package-lock.json`.
+- `pnpm-lock.yaml` was intentionally removed to avoid lockfile mismatch in Vercel CI.
+- Ensure production env vars are set before deploying auth/payment flows.
+
+## Known Gaps to Production
+
+- Stripe checkout + webhook lifecycle not fully wired
+- Full Supabase RLS/auth guard hardening pending
+- Email notification pipeline pending
+- Persistent backend write model currently simulated in client store for assignment flow

@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f5efe6;
+  --ink: #1a2a24;
+  --muted: #486257;
+  --accent: #f06c2b;
+  --accent-soft: #ffbe8a;
+  --panel: #fbf6ee;
+  --panel-alt: #e7f0ea;
+  --line: #2a493e1a;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-panel: var(--panel);
+  --color-panel-alt: var(--panel-alt);
+  --color-line: var(--line);
+  --font-sans: var(--font-body);
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 10%, #ffffffcc 0%, transparent 40%),
+    radial-gradient(circle at 85% 15%, #ffe1c999 0%, transparent 45%),
+    linear-gradient(160deg, #f8f2e8 0%, #f0e5d7 42%, #e8dfd4 100%);
+  color: var(--ink);
+  font-family: var(--font-body), sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.shell {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+
+.panel {
+  @apply rounded-2xl border border-line bg-panel shadow-[0_10px_35px_-25px_rgba(10,20,15,0.5)];
+}
+
+.panel-alt {
+  @apply rounded-2xl border border-line bg-panel-alt shadow-[0_10px_30px_-22px_rgba(10,20,15,0.45)];
+}
+
+.chip {
+  @apply inline-flex items-center rounded-full border border-line bg-white/80 px-3 py-1 text-xs font-semibold tracking-wide text-muted;
+}
+
+.kpi {
+  @apply rounded-xl border border-line bg-white px-4 py-3;
+}
+
+.cta-button {
+  @apply inline-flex items-center justify-center rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-transform duration-150 hover:-translate-y-0.5 hover:opacity-95;
+}
+
+.ghost-button {
+  @apply inline-flex items-center justify-center rounded-full border border-line bg-white/60 px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-white;
+}
